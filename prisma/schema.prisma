@@ -1,0 +1,249 @@
+// SocialSuite — modelo de datos multi-tenant
+// Dev: SQLite. Producción: cambia el provider a "postgresql" y ajusta DATABASE_URL.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// ---------- Auth (compatible con NextAuth / Auth.js) ----------
+
+model User {
+  id            String    @id @default(cuid())
+  name          String?
+  email         String    @unique
+  emailVerified DateTime?
+  passwordHash  String?
+  image         String?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  accounts      Account[]
+  sessions      Session[]
+  memberships   Membership[]
+  invitesSent   Invite[]     @relation("InviteSender")
+  posts         Post[]
+}
+
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String?
+  access_token      String?
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String?
+  session_state     String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model VerificationToken {
+  identifier String
+  token      String   @unique
+  expires    DateTime
+
+  @@unique([identifier, token])
+}
+
+// ---------- Multi-tenant: Organización = "cliente" de la plataforma ----------
+
+model Organization {
+  id        String   @id @default(cuid())
+  name      String
+  slug      String   @unique
+  plan      Plan     @default(FREE)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  memberships    Membership[]
+  socialAccounts SocialAccount[]
+  posts          Post[]
+  adCampaigns    AdCampaign[]
+  invites        Invite[]
+  subscription   Subscription?
+}
+
+enum Plan {
+  FREE
+  STARTER
+  PRO
+  BUSINESS
+}
+
+enum Role {
+  OWNER
+  ADMIN
+  EDITOR
+  VIEWER
+}
+
+model Membership {
+  id             String   @id @default(cuid())
+  role           Role     @default(EDITOR)
+  createdAt      DateTime @default(now())
+
+  userId         String
+  user           User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, organizationId])
+}
+
+model Invite {
+  id             String   @id @default(cuid())
+  email          String
+  role           Role     @default(EDITOR)
+  token          String   @unique
+  acceptedAt     DateTime?
+  createdAt      DateTime @default(now())
+  expiresAt      DateTime
+
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  invitedById    String
+  invitedBy      User         @relation("InviteSender", fields: [invitedById], references: [id])
+}
+
+// ---------- Suscripción / facturación (Stripe) ----------
+
+model Subscription {
+  id                   String    @id @default(cuid())
+  organizationId       String    @unique
+  organization         Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  stripeCustomerId     String?   @unique
+  stripeSubscriptionId String?   @unique
+  stripePriceId        String?
+  status               String    @default("inactive") // active, trialing, past_due, canceled...
+  currentPeriodEnd     DateTime?
+  createdAt            DateTime  @default(now())
+  updatedAt            DateTime  @updatedAt
+}
+
+// ---------- Redes sociales conectadas ----------
+
+enum Network {
+  INSTAGRAM
+  FACEBOOK
+  X
+  LINKEDIN
+  TIKTOK
+  YOUTUBE
+}
+
+model SocialAccount {
+  id             String   @id @default(cuid())
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  network        Network
+  handle         String
+  displayName    String
+  avatarUrl      String?
+  connected      Boolean  @default(true)
+  accessToken    String?  // token real de la API de la red social (cuando se conecte de verdad)
+  createdAt      DateTime @default(now())
+
+  postTargets PostTarget[]
+  metrics     DailyMetric[]
+
+  @@unique([organizationId, network, handle])
+}
+
+// ---------- Calendario de contenido ----------
+
+enum PostStatus {
+  DRAFT
+  SCHEDULED
+  PUBLISHED
+  FAILED
+}
+
+model Post {
+  id             String     @id @default(cuid())
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  authorId       String
+  author         User       @relation(fields: [authorId], references: [id])
+  content        String
+  mediaUrl       String?
+  status         PostStatus @default(DRAFT)
+  scheduledAt    DateTime?
+  publishedAt    DateTime?
+  createdAt      DateTime   @default(now())
+  updatedAt      DateTime   @updatedAt
+
+  targets PostTarget[]
+}
+
+model PostTarget {
+  id              String   @id @default(cuid())
+  postId          String
+  post            Post          @relation(fields: [postId], references: [id], onDelete: Cascade)
+  socialAccountId String
+  socialAccount   SocialAccount @relation(fields: [socialAccountId], references: [id], onDelete: Cascade)
+  status          PostStatus    @default(SCHEDULED)
+  externalPostId  String?
+  errorMessage    String?
+
+  @@unique([postId, socialAccountId])
+}
+
+// ---------- Analítica ----------
+
+model DailyMetric {
+  id              String   @id @default(cuid())
+  socialAccountId String
+  socialAccount   SocialAccount @relation(fields: [socialAccountId], references: [id], onDelete: Cascade)
+  date            DateTime
+  followers       Int      @default(0)
+  impressions     Int      @default(0)
+  engagements     Int      @default(0)
+  clicks          Int      @default(0)
+
+  @@unique([socialAccountId, date])
+}
+
+// ---------- Publicidad (Ads) ----------
+
+enum CampaignStatus {
+  ACTIVE
+  PAUSED
+  ENDED
+  DRAFT
+}
+
+model AdCampaign {
+  id             String         @id @default(cuid())
+  organizationId String
+  organization   Organization   @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  name           String
+  network        Network
+  status         CampaignStatus @default(DRAFT)
+  budget         Float          @default(0)
+  spent          Float          @default(0)
+  clicks         Int            @default(0)
+  impressions    Int            @default(0)
+  conversions    Int            @default(0)
+  startDate      DateTime
+  endDate        DateTime?
+  createdAt      DateTime       @default(now())
+}
