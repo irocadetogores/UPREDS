@@ -1,0 +1,28 @@
+# Configuración de despliegue en Fly.io — región Dublín (Irlanda).
+# El nombre de la app debe ser único en todo Fly.io; cámbialo si "socialsuite" ya existe.
+app = "socialsuite"
+primary_region = "dub"
+
+[build]
+
+[env]
+  PORT = "3000"
+  NODE_ENV = "production"
+
+[http_service]
+  internal_port = 3000
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [[http_service.checks]]
+    grace_period = "15s"
+    interval = "30s"
+    method = "GET"
+    timeout = "5s"
+    path = "/"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb"

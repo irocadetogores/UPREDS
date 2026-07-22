@@ -8,12 +8,19 @@ Construida con Next.js 14 (App Router), TypeScript, Tailwind CSS, Prisma y
 NextAuth. Pensada como base de producto ("SaaS starter") lista para
 personalizar y vender.
 
+> **¿Quieres desplegarla en la nube (Fly.io + Supabase, región Irlanda) sin
+> instalar nada en tu ordenador?** Ve directamente a [DEPLOY.md](./DEPLOY.md).
+
 ## 1. Requisitos previos
 
-- Node.js 18.18 o superior y npm. Descárgalo de https://nodejs.org (elige la
-  versión LTS) si aún no lo tienes instalado.
+- Node.js 18.18 o superior y npm — solo si quieres ejecutar la app en local
+  para desarrollarla. Descárgalo de https://nodejs.org (versión LTS). Si vas
+  a desplegar directamente en la nube (ver [DEPLOY.md](./DEPLOY.md)), no
+  necesitas instalar nada de esto.
+- Una base de datos Postgres. Recomendado: un proyecto gratuito en
+  https://supabase.com (elige la región **West EU (Ireland)**).
 
-## 2. Puesta en marcha (desarrollo local)
+## 2. Puesta en marcha (desarrollo local, opcional)
 
 ```bash
 cd aplicacion
@@ -21,17 +28,16 @@ npm install
 cp .env.example .env
 ```
 
-Abre `.env` y como mínimo genera un valor para `NEXTAUTH_SECRET`:
+Abre `.env` y rellena `DATABASE_URL` y `DIRECT_URL` con la cadena de
+conexión de tu proyecto Supabase (Project Settings → Database), y genera un
+valor para `NEXTAUTH_SECRET`:
 
 ```bash
 openssl rand -base64 32
 ```
 
-Por defecto la app usa SQLite (`DATABASE_URL="file:./dev.db"`), así que no
-necesitas instalar ninguna base de datos para probarla.
-
 ```bash
-npm run db:migrate   # crea las tablas
+npm run db:migrate   # crea las tablas en Supabase
 npm run db:seed      # crea una organización de demo con datos de ejemplo
 npm run dev
 ```
@@ -75,9 +81,10 @@ que solo tú puedes dar de alta (cada uno requiere una cuenta y unas
 credenciales propias):
 
 ### Base de datos de producción
-SQLite es solo para desarrollo local. En producción cambia el `provider` de
-`prisma/schema.prisma` a `postgresql` y usa un proveedor gestionado (Neon,
-Supabase, Railway, RDS...). Después ejecuta `npx prisma migrate deploy`.
+El esquema (`prisma/schema.prisma`) ya usa Postgres. La guía
+[DEPLOY.md](./DEPLOY.md) explica cómo crear el proyecto en Supabase (región
+Irlanda) y conectarlo; las migraciones se aplican solas en cada despliegue
+(`prisma migrate deploy`, ver `Dockerfile`).
 
 ### Pagos y suscripciones (Stripe)
 1. Crea una cuenta en https://dashboard.stripe.com
@@ -118,16 +125,21 @@ mano. Para enviarlas automáticamente, integra un proveedor como Resend,
 Postmark o SendGrid en `src/server/actions/team.ts`.
 
 ### Dominio y despliegue
-El proyecto es un Next.js estándar, así que puedes desplegarlo en Vercel,
-Railway, Render o cualquier proveedor compatible con Next.js. Recuerda
-configurar todas las variables de `.env.example` en el entorno de
-producción, incluido `NEXTAUTH_URL` y `NEXT_PUBLIC_APP_URL` apuntando a tu
-dominio real.
+El proyecto incluye `Dockerfile`, `fly.toml` y un workflow de GitHub
+Actions listos para desplegar en Fly.io (región Dublín) conectado a
+Supabase (región Irlanda) — ver [DEPLOY.md](./DEPLOY.md) para el paso a
+paso completo, sin ejecutar nada en local. También es un Next.js estándar,
+así que funciona igual en Vercel, Railway, Render o cualquier proveedor
+compatible; recuerda configurar todas las variables de `.env.example` en el
+entorno de producción.
 
 ## 5. Estructura del proyecto
 
 ```
-prisma/schema.prisma        Modelo de datos (multi-tenant)
+Dockerfile / fly.toml        Imagen y configuración de despliegue (Fly.io)
+.github/workflows/deploy.yml Despliegue automático en cada push a main
+DEPLOY.md                    Guía paso a paso: Fly.io (Dublín) + Supabase (Irlanda)
+prisma/schema.prisma         Modelo de datos (multi-tenant, Postgres)
 prisma/seed.ts               Organización de demostración
 src/lib/                     Prisma, auth, Stripe, planes, datos mock
 src/server/actions/          Server actions (posts, cuentas, equipo, org)

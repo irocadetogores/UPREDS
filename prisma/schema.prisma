@@ -1,13 +1,14 @@
 // SocialSuite — modelo de datos multi-tenant
-// Dev: SQLite. Producción: cambia el provider a "postgresql" y ajusta DATABASE_URL.
+// Postgres (pensado para Supabase, región Irlanda / West EU).
 
 generator client {
   provider = "prisma-client-js"
 }
 
 datasource db {
-  provider = "sqlite"
-  url      = env("DATABASE_URL")
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
 }
 
 // ---------- Auth (compatible con NextAuth / Auth.js) ----------
