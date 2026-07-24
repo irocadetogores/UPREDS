@@ -1,4 +1,4 @@
-// SocialSuite — modelo de datos multi-tenant
+// Buzzloop — modelo de datos multi-tenant
 // Postgres (pensado para Supabase, región Irlanda / West EU).
 
 generator client {

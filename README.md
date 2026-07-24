@@ -1,4 +1,4 @@
-# SocialSuite
+# Buzzloop
 
 Plataforma de gestión de redes sociales al estilo Metricool: calendario de
 contenido, analítica, gestión de anuncios, informes, facturación por
@@ -47,7 +47,7 @@ Abre http://localhost:3000. Puedes:
 - Registrar una cuenta nueva desde "Empezar gratis" (se crea tu organización
   automáticamente, con datos de demostración precargados).
 - O iniciar sesión con la cuenta de demo creada por el seed:
-  - Email: `demo@socialsuite.app`
+  - Email: `demo@buzzloop.app`
   - Contraseña: `demo1234`
 
 ## 3. Qué incluye

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Button } from "@/components/ui/Button";
 
-const appName = process.env.NEXT_PUBLIC_APP_NAME || "SocialSuite";
+const appName = process.env.NEXT_PUBLIC_APP_NAME || "Buzzloop";
 
 export function Navbar() {
   return (

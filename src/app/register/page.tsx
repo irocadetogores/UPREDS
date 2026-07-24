@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import { Card, CardContent } from "@/components/ui/Card";
 import { RegisterForm } from "./RegisterForm";
 
-const appName = process.env.NEXT_PUBLIC_APP_NAME || "SocialSuite";
+const appName = process.env.NEXT_PUBLIC_APP_NAME || "Buzzloop";
 
 export default function RegisterPage() {
   return (

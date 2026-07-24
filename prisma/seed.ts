@@ -7,7 +7,7 @@ import { seedDemoDataForOrganization } from "../src/lib/seed-demo-data";
 
 const prisma = new PrismaClient();
 
-const DEMO_EMAIL = "demo@socialsuite.app";
+const DEMO_EMAIL = "demo@buzzloop.app";
 const DEMO_PASSWORD = "demo1234";
 
 async function main() {

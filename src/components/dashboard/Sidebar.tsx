@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 
-const appName = process.env.NEXT_PUBLIC_APP_NAME || "SocialSuite";
+const appName = process.env.NEXT_PUBLIC_APP_NAME || "Buzzloop";
 
 const NAV_ITEMS = [
   { href: "/dashboard", label: "Resumen", icon: "🏠", exact: true },

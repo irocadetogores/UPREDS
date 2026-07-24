@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { Providers } from "@/components/Providers";
 
-const appName = process.env.NEXT_PUBLIC_APP_NAME || "SocialSuite";
+const appName = process.env.NEXT_PUBLIC_APP_NAME || "Buzzloop";
 
 export const metadata: Metadata = {
   title: `${appName} — Gestión de redes sociales, analítica y anuncios`,

@@ -1,6 +1,6 @@
 # Despliegue en Europa: Fly.io (Dublín) + Supabase (Irlanda)
 
-Esta guía despliega SocialSuite sin ejecutar nada en tu ordenador: el build
+Esta guía despliega Buzzloop sin ejecutar nada en tu ordenador: el build
 y el hosting corren en Fly.io, la base de datos en Supabase, y el
 despliegue automático en GitHub Actions (todo en la nube).
 
@@ -33,7 +33,7 @@ pago en tu nombre. El resto ya está preparado en el repositorio.
 👤 4. También en Fly.io, crea la app (una única vez) para que `fly.toml`
    tenga dónde desplegar. La forma más sencilla sin instalar nada local es
    usar la consola web de Fly.io: **Dashboard → "Launch App" → "Deploy from
-   GitHub repository"** y selecciona el repositorio `socialsuite`. Fly.io
+   GitHub repository"** y selecciona el repositorio `buzzloop`. Fly.io
    detectará el `Dockerfile` y el `fly.toml` (región `dub` = Dublín) que ya
    están en el repositorio.
 
@@ -46,10 +46,10 @@ pago en tu nombre. El resto ya está preparado en el repositorio.
 ```
 DATABASE_URL=<la cadena "Transaction" de Supabase, puerto 6543>
 DIRECT_URL=<la cadena "Session/Direct" de Supabase, puerto 5432>
-NEXTAUTH_URL=https://socialsuite.fly.dev
+NEXTAUTH_URL=https://buzzloop.fly.dev
 NEXTAUTH_SECRET=<genera uno con: openssl rand -base64 32>
-NEXT_PUBLIC_APP_URL=https://socialsuite.fly.dev
-NEXT_PUBLIC_APP_NAME=SocialSuite
+NEXT_PUBLIC_APP_URL=https://buzzloop.fly.dev
+NEXT_PUBLIC_APP_NAME=Buzzloop
 ```
 
 Y cuando tengas Stripe listo (ver README, sección "Pagos y suscripciones"):
