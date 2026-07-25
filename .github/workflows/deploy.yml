@@ -1,4 +1,4 @@
-name: Deploy a Fly.io (Dublín)
+name: Deploy a Fly.io (Ámsterdam)
 
 on:
   push:

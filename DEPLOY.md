@@ -1,4 +1,4 @@
-# Despliegue en Europa: Fly.io (Dublín) + Supabase (Irlanda)
+# Despliegue en Europa: Fly.io (Ámsterdam) + Supabase (Irlanda)
 
 Esta guía despliega Buzzloop sin ejecutar nada en tu ordenador: el build
 y el hosting corren en Fly.io, la base de datos en Supabase, y el
@@ -19,7 +19,7 @@ pago en tu nombre. El resto ya está preparado en el repositorio.
    - La cadena en modo **Transaction (puerto 6543)** → será tu `DATABASE_URL`
    - La cadena en modo **Session/Direct (puerto 5432)** → será tu `DIRECT_URL`
 
-## 2. Hosting — Fly.io (región Dublín)
+## 2. Hosting — Fly.io (región Ámsterdam)
 
 👤 1. Crea una cuenta en https://fly.io (pide una tarjeta para verificar,
    pero el plan Hobby cubre esta app sin coste en uso ligero).
@@ -34,10 +34,10 @@ pago en tu nombre. El resto ya está preparado en el repositorio.
    tenga dónde desplegar. La forma más sencilla sin instalar nada local es
    usar la consola web de Fly.io: **Dashboard → "Launch App" → "Deploy from
    GitHub repository"** y selecciona el repositorio `buzzloop`. Fly.io
-   detectará el `Dockerfile` y el `fly.toml` (región `dub` = Dublín) que ya
+   detectará el `Dockerfile` y el `fly.toml` (región `ams` = Ámsterdam) que ya
    están en el repositorio.
 
-   Si el asistente web te pide región, elige **Dublin, Ireland (dub)**.
+   Si el asistente web te pide región, elige **Amsterdam, Netherlands (ams)**.
 
 ## 3. Variables de entorno en Fly.io
 
@@ -84,7 +84,7 @@ en los secrets de Fly.io con el nuevo dominio.
 
 ## Resumen de por qué esta combinación
 
-- **Fly.io, región `dub`** = Dublín, Irlanda. La app nunca se ejecuta en tu
+- **Fly.io, región `ams`** = Ámsterdam, Países Bajos. La app nunca se ejecuta en tu
   equipo.
 - **Supabase, región West EU** = también Irlanda (AWS `eu-west-1`). Tus
   datos y los de tus clientes se almacenan en la UE.

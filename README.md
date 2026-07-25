@@ -126,7 +126,7 @@ Postmark o SendGrid en `src/server/actions/team.ts`.
 
 ### Dominio y despliegue
 El proyecto incluye `Dockerfile`, `fly.toml` y un workflow de GitHub
-Actions listos para desplegar en Fly.io (región Dublín) conectado a
+Actions listos para desplegar en Fly.io (región Ámsterdam) conectado a
 Supabase (región Irlanda) — ver [DEPLOY.md](./DEPLOY.md) para el paso a
 paso completo, sin ejecutar nada en local. También es un Next.js estándar,
 así que funciona igual en Vercel, Railway, Render o cualquier proveedor
@@ -138,7 +138,7 @@ entorno de producción.
 ```
 Dockerfile / fly.toml        Imagen y configuración de despliegue (Fly.io)
 .github/workflows/deploy.yml Despliegue automático en cada push a main
-DEPLOY.md                    Guía paso a paso: Fly.io (Dublín) + Supabase (Irlanda)
+DEPLOY.md                    Guía paso a paso: Fly.io (Ámsterdam) + Supabase (Irlanda)
 prisma/schema.prisma         Modelo de datos (multi-tenant, Postgres)
 prisma/seed.ts               Organización de demostración
 src/lib/                     Prisma, auth, Stripe, planes, datos mock

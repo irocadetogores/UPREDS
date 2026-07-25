@@ -1,7 +1,8 @@
-# Configuración de despliegue en Fly.io — región Dublín (Irlanda).
-# El nombre de la app debe ser único en todo Fly.io; cámbialo si "buzzloop" ya existe.
+# Configuración de despliegue en Fly.io — región Ámsterdam (Países Bajos, UE).
+# "dub" (Dublín) no está disponible para cuentas nuevas por defecto; "ams" es
+# la alternativa UE con mejor disponibilidad. Cámbialo si "buzzloop" ya existe.
 app = "buzzloop"
-primary_region = "dub"
+primary_region = "ams"
 
 [build]
 
