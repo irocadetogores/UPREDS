@@ -42,5 +42,7 @@ EXPOSE 3000
 ENV PORT=3000
 ENV HOSTNAME="0.0.0.0"
 
-# Aplica las migraciones pendientes y arranca el servidor.
-CMD ["sh", "-c", "./node_modules/.bin/prisma migrate deploy && node server.js"]
+# Intenta aplicar migraciones (no bloquea el arranque si aún no hay
+# DATABASE_URL configurado) y arranca el servidor. Así la web pública queda
+# disponible aunque las credenciales de la base de datos se configuren después.
+CMD ["sh", "-c", "./node_modules/.bin/prisma migrate deploy || echo 'migrate omitido (sin DATABASE_URL todavia)'; node server.js"]
