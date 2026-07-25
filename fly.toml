@@ -1,29 +1,31 @@
-# Configuración de despliegue en Fly.io — región Ámsterdam (Países Bajos, UE).
-# "dub" (Dublín) no está disponible para cuentas nuevas por defecto; "ams" es
-# la alternativa UE con mejor disponibilidad. Cámbialo si "buzzloop" ya existe.
-app = "buzzloop"
-primary_region = "ams"
+# fly.toml app configuration file generated for buzzloop-app on 2026-07-25T21:59:58Z
+#
+# See https://fly.io/docs/reference/configuration/ for information about how to use this file.
+#
+
+app = 'buzzloop-app'
+primary_region = 'ams'
 
 [build]
 
 [env]
-  PORT = "3000"
-  NODE_ENV = "production"
+  NODE_ENV = 'production'
+  PORT = '3000'
 
 [http_service]
-  internal_port = 3000
+  internal_port = 8080
   force_https = true
-  auto_stop_machines = "stop"
+  auto_stop_machines = 'stop'
   auto_start_machines = true
   min_machines_running = 1
 
   [[http_service.checks]]
-    grace_period = "15s"
-    interval = "30s"
-    method = "GET"
-    timeout = "5s"
-    path = "/"
+    interval = '30s'
+    timeout = '5s'
+    grace_period = '15s'
+    method = 'GET'
+    path = '/'
 
 [[vm]]
-  size = "shared-cpu-1x"
-  memory = "512mb"
+  size = 'shared-cpu-1x'
+  memory = '512mb'
