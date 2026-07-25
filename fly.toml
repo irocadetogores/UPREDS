@@ -1,7 +1,7 @@
 # Configuración de despliegue en Fly.io — región Ámsterdam (Países Bajos, UE).
 # "dub" (Dublín) no está disponible para cuentas nuevas por defecto; "ams" es
 # la alternativa UE con mejor disponibilidad. Cámbialo si "buzzloop" ya existe.
-app = "buzzloop"
+app = "buzzloop-app"
 primary_region = "ams"
 
 [build]
