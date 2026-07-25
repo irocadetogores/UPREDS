@@ -5,8 +5,8 @@ FROM node:20-alpine AS base
 # ---------- deps: instala dependencias ----------
 FROM base AS deps
 WORKDIR /app
-COPY package.json package-lock.json* ./
-RUN npm ci
+COPY package.json ./
+RUN npm install
 
 # ---------- builder: genera el cliente de Prisma y compila Next.js ----------
 FROM base AS builder
