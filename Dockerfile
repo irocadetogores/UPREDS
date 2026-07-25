@@ -42,7 +42,7 @@ EXPOSE 3000
 ENV PORT=3000
 ENV HOSTNAME="0.0.0.0"
 
-# Intenta aplicar migraciones (no bloquea el arranque si aún no hay
-# DATABASE_URL configurado) y arranca el servidor. Así la web pública queda
-# disponible aunque las credenciales de la base de datos se configuren después.
-CMD ["sh", "-c", "./node_modules/.bin/prisma migrate deploy || echo 'migrate omitido (sin DATABASE_URL todavia)'; node server.js"]
+# Sincroniza el esquema con la base de datos (crea/actualiza las tablas
+# directamente desde schema.prisma, sin necesidad de archivos de migración)
+# y arranca el servidor. No bloquea el arranque si aún no hay DATABASE_URL.
+CMD ["sh", "-c", "./node_modules/.bin/prisma db push --skip-generate --accept-data-loss || echo 'db push omitido (sin DATABASE_URL todavia)'; node server.js"]
