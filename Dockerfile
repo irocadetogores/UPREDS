@@ -6,6 +6,7 @@ FROM node:20-alpine AS base
 FROM base AS deps
 WORKDIR /app
 COPY package.json ./
+COPY prisma ./prisma
 RUN npm install
 
 # ---------- builder: genera el cliente de Prisma y compila Next.js ----------
