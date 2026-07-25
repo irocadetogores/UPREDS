@@ -55,7 +55,7 @@ export function MonthCalendar({ posts }: { posts: CalendarPost[] }) {
               key={idx}
               className={cn(
                 "flex h-16 flex-col rounded-lg border border-transparent p-1.5 text-xs",
-                day && "border-slate-100 dark:border-slate-800",
+                day !== null && "border-slate-100 dark:border-slate-800",
                 isToday && "border-brand-300 bg-brand-50 dark:bg-brand-900/20"
               )}
             >
