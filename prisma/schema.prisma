@@ -2,7 +2,10 @@
 // Postgres (pensado para Supabase, región Irlanda / West EU).
 
 generator client {
-  provider = "prisma-client-js"
+  provider      = "prisma-client-js"
+  // "native" para desarrollo local; el target musl-openssl-3.0.x es el que
+  // usa la imagen de producción (node:20-alpine con OpenSSL 3).
+  binaryTargets = ["native", "linux-musl-openssl-3.0.x"]
 }
 
 datasource db {

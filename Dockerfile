@@ -1,6 +1,8 @@
 # syntax=docker/dockerfile:1
 
 FROM node:20-alpine AS base
+# Prisma necesita OpenSSL presente en la imagen Alpine para cargar su motor.
+RUN apk add --no-cache openssl
 
 # ---------- deps: instala dependencias ----------
 FROM base AS deps
