@@ -46,5 +46,6 @@ ENV HOSTNAME="0.0.0.0"
 
 # Sincroniza el esquema con la base de datos (crea/actualiza las tablas
 # directamente desde schema.prisma, sin necesidad de archivos de migración)
-# y arranca el servidor. No bloquea el arranque si aún no hay DATABASE_URL.
-CMD ["sh", "-c", "./node_modules/.bin/prisma db push --skip-generate --accept-data-loss || echo 'db push omitido (sin DATABASE_URL todavia)'; node server.js"]
+# y arranca el servidor. Se invoca Prisma por su ruta real (no por el atajo
+# .bin) para que encuentre sus archivos internos (wasm, etc.).
+CMD ["sh", "-c", "node ./node_modules/prisma/build/index.js db push --skip-generate --accept-data-loss || echo 'db push omitido'; node server.js"]

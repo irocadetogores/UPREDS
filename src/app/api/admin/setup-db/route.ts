@@ -16,7 +16,7 @@ export async function GET(request: Request) {
 
   try {
     const out = execSync(
-      "./node_modules/.bin/prisma db push --skip-generate --accept-data-loss",
+      "node ./node_modules/prisma/build/index.js db push --skip-generate --accept-data-loss",
       { encoding: "utf8", stdio: "pipe" }
     );
     return NextResponse.json({ ok: true, output: out });
