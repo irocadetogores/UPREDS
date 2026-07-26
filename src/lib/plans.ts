@@ -26,7 +26,7 @@ export const PLANS: PlanDefinition[] = [
   {
     id: "STARTER",
     name: "Starter",
-    priceMonthly: 19,
+    priceMonthly: 9.99,
     priceEnvVar: "STRIPE_PRICE_STARTER",
     description: "Para autónomos y pequeños negocios.",
     features: [
@@ -40,7 +40,7 @@ export const PLANS: PlanDefinition[] = [
   {
     id: "PRO",
     name: "Pro",
-    priceMonthly: 49,
+    priceMonthly: 19.99,
     priceEnvVar: "STRIPE_PRICE_PRO",
     description: "Para agencias y equipos de marketing.",
     highlighted: true,
@@ -56,7 +56,7 @@ export const PLANS: PlanDefinition[] = [
   {
     id: "BUSINESS",
     name: "Business",
-    priceMonthly: 99,
+    priceMonthly: 49,
     priceEnvVar: "STRIPE_PRICE_BUSINESS",
     description: "Para agencias con múltiples clientes.",
     features: [
