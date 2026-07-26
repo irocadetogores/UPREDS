@@ -4,8 +4,40 @@
 
 html {
   color-scheme: light dark;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
 body {
-  @apply bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-50;
+  @apply bg-slate-50 text-slate-900 antialiased dark:bg-slate-950 dark:text-slate-100;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+/* Degradado de texto reutilizable */
+.text-gradient {
+  @apply bg-brand-gradient bg-clip-text text-transparent;
+}
+
+/* Malla de fondo suave para secciones destacadas */
+.bg-mesh {
+  background-image:
+    radial-gradient(at 20% 20%, rgba(124, 58, 237, 0.14) 0px, transparent 55%),
+    radial-gradient(at 80% 0%, rgba(217, 70, 239, 0.12) 0px, transparent 50%),
+    radial-gradient(at 90% 90%, rgba(139, 92, 246, 0.10) 0px, transparent 55%);
+}
+
+/* Scrollbar sutil */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 184, 0.4) transparent;
+}
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+*::-webkit-scrollbar-thumb {
+  background-color: rgba(148, 163, 184, 0.4);
+  border-radius: 9999px;
+  border: 3px solid transparent;
+  background-clip: content-box;
 }

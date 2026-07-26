@@ -48,10 +48,10 @@ export default async function AdsPage() {
       </div>
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <KpiCard label="Gasto total" value={formatCurrency(totalSpent)} delta={`de ${formatCurrency(totalBudget)}`} />
-        <KpiCard label="Clics" value={formatNumber(totalClicks)} />
-        <KpiCard label="CPC medio" value={formatCurrency(avgCpc)} />
-        <KpiCard label="CPA medio" value={formatCurrency(avgCpa)} />
+        <KpiCard label="Gasto total" value={formatCurrency(totalSpent)} delta={`de ${formatCurrency(totalBudget)}`} icon="💰" />
+        <KpiCard label="Clics" value={formatNumber(totalClicks)} icon="🖱️" />
+        <KpiCard label="CPC medio" value={formatCurrency(avgCpc)} icon="📉" />
+        <KpiCard label="CPA medio" value={formatCurrency(avgCpa)} icon="🎯" />
       </div>
 
       <Card>

@@ -74,10 +74,10 @@ export default async function AnalyticsPage() {
       </div>
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <KpiCard label="Seguidores totales" value={formatNumber(totalFollowers)} />
-        <KpiCard label="Impresiones (90 días)" value={formatNumber(totalImpressions)} />
-        <KpiCard label="Interacciones (90 días)" value={formatNumber(totalEngagements)} />
-        <KpiCard label="Tasa de interacción" value={`${engagementRate.toFixed(1)}%`} />
+        <KpiCard label="Seguidores totales" value={formatNumber(totalFollowers)} icon="👥" />
+        <KpiCard label="Impresiones (90 días)" value={formatNumber(totalImpressions)} icon="👁️" />
+        <KpiCard label="Interacciones (90 días)" value={formatNumber(totalEngagements)} icon="❤️" />
+        <KpiCard label="Tasa de interacción" value={`${engagementRate.toFixed(1)}%`} icon="⚡" />
       </div>
 
       <Card>

@@ -12,7 +12,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
   });
 
   return (
-    <div className="flex min-h-screen bg-slate-50 dark:bg-slate-950">
+    <div className="flex min-h-screen bg-slate-100/70 dark:bg-slate-950">
       <Sidebar />
       <div className="flex flex-1 flex-col">
         <Topbar
@@ -20,7 +20,9 @@ export default async function DashboardLayout({ children }: { children: React.Re
           plan={organization?.plan ?? "FREE"}
           userName={user.name}
         />
-        <main className="flex-1 px-6 py-8">{children}</main>
+        <main className="mx-auto w-full max-w-7xl flex-1 px-6 py-8">
+          <div className="animate-fade-up">{children}</div>
+        </main>
       </div>
     </div>
   );

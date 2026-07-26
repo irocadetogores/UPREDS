@@ -58,7 +58,7 @@ export default async function DashboardOverviewPage() {
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="text-2xl font-semibold text-slate-900 dark:text-white">
+        <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
           Hola, {user.name?.split(" ")[0] ?? "de nuevo"} 👋
         </h1>
         <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
@@ -72,10 +72,11 @@ export default async function DashboardOverviewPage() {
           value={formatNumber(totalFollowers)}
           delta={followerDelta !== 0 ? `${followerDelta > 0 ? "+" : ""}${formatNumber(followerDelta)}` : undefined}
           deltaTone={followerDelta >= 0 ? "up" : "down"}
+          icon="👥"
         />
-        <KpiCard label="Interacciones (7 días)" value={formatNumber(totalEngagements7d)} />
-        <KpiCard label="Publicaciones programadas" value={String(scheduledPosts)} />
-        <KpiCard label="Gasto en anuncios" value={formatCurrency(totalSpend)} />
+        <KpiCard label="Interacciones (7 días)" value={formatNumber(totalEngagements7d)} icon="❤️" />
+        <KpiCard label="Publicaciones programadas" value={String(scheduledPosts)} icon="🗓️" />
+        <KpiCard label="Gasto en anuncios" value={formatCurrency(totalSpend)} icon="🎯" />
       </div>
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">

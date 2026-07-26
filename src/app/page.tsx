@@ -66,28 +66,32 @@ export default function LandingPage() {
       <Navbar />
       <main>
         {/* Hero */}
-        <section className="mx-auto max-w-6xl px-6 pb-20 pt-20 text-center">
-          <span className="mb-5 inline-block rounded-full bg-brand-50 px-4 py-1.5 text-sm font-medium text-brand-700 dark:bg-brand-900/30 dark:text-brand-300">
-            Todas tus redes sociales, en un solo lugar
-          </span>
-          <h1 className="mx-auto max-w-3xl text-4xl font-bold tracking-tight text-slate-900 dark:text-white md:text-6xl">
-            Gestiona, mide y haz crecer tus redes sociales sin esfuerzo
-          </h1>
-          <p className="mx-auto mt-6 max-w-2xl text-lg text-slate-600 dark:text-slate-400">
-            {appName} centraliza la programación de contenido, la analítica y la gestión de anuncios
-            de todas tus redes sociales para que tomes mejores decisiones en menos tiempo.
-          </p>
-          <div className="mt-8 flex items-center justify-center gap-4">
-            <Link href="/register">
-              <Button size="lg">Empezar gratis</Button>
-            </Link>
-            <Link href="/pricing">
-              <Button size="lg" variant="outline">
-                Ver precios
-              </Button>
-            </Link>
+        <section className="bg-mesh relative overflow-hidden">
+          <div className="mx-auto max-w-6xl px-6 pb-24 pt-20 text-center sm:pt-28">
+            <span className="mb-6 inline-flex items-center gap-2 rounded-full border border-brand-200/60 bg-white/70 px-4 py-1.5 text-sm font-medium text-brand-700 shadow-sm backdrop-blur dark:border-brand-800/60 dark:bg-slate-900/60 dark:text-brand-300">
+              <span className="flex h-2 w-2 rounded-full bg-brand-gradient" />
+              Todas tus redes sociales, en un solo lugar
+            </span>
+            <h1 className="mx-auto max-w-3xl text-4xl font-bold tracking-tight text-slate-900 dark:text-white md:text-6xl">
+              Gestiona, mide y haz crecer tus redes{" "}
+              <span className="text-gradient">sin esfuerzo</span>
+            </h1>
+            <p className="mx-auto mt-6 max-w-2xl text-lg text-slate-600 dark:text-slate-400">
+              {appName} centraliza la programación de contenido, la analítica y la gestión de anuncios
+              de todas tus redes sociales para que tomes mejores decisiones en menos tiempo.
+            </p>
+            <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4">
+              <Link href="/register">
+                <Button size="lg">Empezar gratis →</Button>
+              </Link>
+              <Link href="/pricing">
+                <Button size="lg" variant="outline">
+                  Ver precios
+                </Button>
+              </Link>
+            </div>
+            <p className="mt-4 text-sm text-slate-400">No se requiere tarjeta de crédito para el plan gratuito.</p>
           </div>
-          <p className="mt-4 text-sm text-slate-400">No se requiere tarjeta de crédito para el plan gratuito.</p>
         </section>
 
         {/* Features */}
