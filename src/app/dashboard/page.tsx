@@ -6,6 +6,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/Card";
 import { Badge } from "@/components/ui/Badge";
 import { NetworkBadge, type NetworkId } from "@/components/ui/NetworkBadge";
 import { formatCurrency, formatDateTime, formatNumber } from "@/lib/utils";
+import { DemoBanner } from "@/components/dashboard/DemoBanner";
 
 export default async function DashboardOverviewPage() {
   const user = await requireCurrentUser();
@@ -55,8 +56,11 @@ export default async function DashboardOverviewPage() {
     include: { targets: { include: { socialAccount: true } } },
   });
 
-  return (
+  // Si siguen las cuentas de ejemplo creadas al registrarse, avisamos de que
+  // las cifras del panel no son reales.
+  const esDemo = socialAccounts.some((a) => a.displayName === "Tu Marca");return (
     <div className="space-y-8">
+      {esDemo && <DemoBanner />}
       <div>
         <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
           Hola, {user.name?.split(" ")[0] ?? "de nuevo"} 👋
