@@ -26,14 +26,17 @@ export function LoginForm() {
       redirect: false,
     });
 
-    setLoading(false);
-
     if (result?.error) {
+      setLoading(false);
       setError("Email o contraseña incorrectos.");
       return;
     }
-    router.push("/dashboard");
-    router.refresh();
+
+    // Navegación dura (no router.push) para forzar que el servidor lea la
+    // cookie de sesión recién creada. Con router.push la primera petición al
+    // dashboard a veces llegaba antes de que la cookie estuviera disponible,
+    // devolviendo al usuario de vuelta a /login como si "no pasara nada".
+    window.location.href = "/dashboard";
   }
 
   return (

@@ -4,10 +4,19 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/Card";
 import { Badge } from "@/components/ui/Badge";
 import { PLANS } from "@/lib/plans";
 import { formatCurrency, formatDate } from "@/lib/utils";
+import { syncSubscriptionForOrganization } from "@/lib/billing";
 import { UpgradeButton, ManageBillingButton } from "./BillingActions";
+
+export const dynamic = "force-dynamic";
 
 export default async function BillingPage() {
   const user = await requireCurrentUser();
+
+  // Recupera el estado real desde Stripe antes de leer la DB. Así, si el
+  // usuario paga y el webhook no llegó a activar el plan (mala configuración
+  // en producción, reinicio del servidor a mitad, etc.), entrar aquí lo
+  // arregla solo, sin esperar a que el webhook reintente.
+  await syncSubscriptionForOrganization(user.organizationId);
 
   const organization = await prisma.organization.findUnique({
     where: { id: user.organizationId },
