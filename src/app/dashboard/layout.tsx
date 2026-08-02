@@ -12,9 +12,11 @@ export default async function DashboardLayout({ children }: { children: React.Re
   });
 
   return (
-    <div className="flex min-h-screen bg-slate-100/70 dark:bg-slate-950">
+    <div className="flex min-h-screen bg-brand-50/50 dark:bg-slate-950">
       <Sidebar />
       <div className="flex flex-1 flex-col">
+        {/* Franja de marca: azul marino a rojo, presente en todas las páginas */}
+        <div className="h-1.5 w-full bg-brand-gradient" />
         <Topbar
           organizationName={organization?.name ?? user.organizationName}
           plan={organization?.plan ?? "FREE"}
