@@ -58,7 +58,9 @@ export default async function DashboardOverviewPage() {
 
   // Si siguen las cuentas de ejemplo creadas al registrarse, avisamos de que
   // las cifras del panel no son reales.
-  const esDemo = socialAccounts.some((a) => a.displayName === "Tu Marca");return (
+  const esDemo = socialAccounts.some((a) => a.displayName === "Tu Marca");
+  
+  return (
     <div className="space-y-8">
       {esDemo && <DemoBanner />}
       <div>
