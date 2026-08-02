@@ -59,16 +59,20 @@ export async function registerAction(_prev: RegisterState, formData: FormData): 
     },
   });
 
+  // La cuenta nace SIEMPRE en FREE. Si el usuario eligió un plan de pago,
+  // se sube a ese plan únicamente cuando el pago se confirma de verdad
+  // (ver reconciliación en /dashboard/settings/billing y el webhook de
+  // Stripe) — nunca aquí, para que nadie obtenga acceso de pago sin pagar.
   const organization = await prisma.organization.create({
     data: {
       name: company,
       slug,
-      plan: plan as Plan,
+      plan: "FREE",
       memberships: {
         create: { userId: user.id, role: "OWNER" },
       },
       subscription: {
-        create: { status: plan === "FREE" ? "active" : "incomplete" },
+        create: { status: "active" },
       },
     },
   });

@@ -4,7 +4,7 @@ import { Footer } from "@/components/landing/Footer";
 import { Button } from "@/components/ui/Button";
 import { Card, CardContent } from "@/components/ui/Card";
 
-const appName = process.env.NEXT_PUBLIC_APP_NAME || "Buzzloop";
+const appName = process.env.NEXT_PUBLIC_APP_NAME || "UPREDS";
 
 const FEATURES = [
   {

@@ -1,17 +1,13 @@
 import Link from "next/link";
 import { Button } from "@/components/ui/Button";
-
-const appName = process.env.NEXT_PUBLIC_APP_NAME || "Buzzloop";
+import { Logo } from "@/components/brand/Logo";
 
 export function Navbar() {
   return (
     <header className="sticky top-0 z-40 border-b border-slate-200/60 bg-white/70 backdrop-blur-xl dark:border-slate-800 dark:bg-slate-950/70">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-        <Link href="/" className="flex items-center gap-2.5 text-lg font-bold text-slate-900 dark:text-white">
-          <span className="flex h-9 w-9 items-center justify-center rounded-2xl bg-brand-gradient text-white shadow-glow">
-            🐝
-          </span>
-          {appName}
+        <Link href="/" className="flex items-center">
+          <Logo />
         </Link>
         <nav className="hidden items-center gap-8 text-sm font-medium text-slate-600 dark:text-slate-300 md:flex">
           <a href="#features" className="transition-colors hover:text-slate-900 dark:hover:text-white">

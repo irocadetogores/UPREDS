@@ -3,8 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
-
-const appName = process.env.NEXT_PUBLIC_APP_NAME || "Buzzloop";
+import { Logo } from "@/components/brand/Logo";
 
 const NAV_ITEMS = [
   { href: "/dashboard", label: "Resumen", icon: "🏠", exact: true },
@@ -50,14 +49,8 @@ export function Sidebar() {
 
   return (
     <aside className="hidden w-64 shrink-0 flex-col border-r border-slate-200/80 bg-white/70 px-4 py-6 backdrop-blur-xl dark:border-slate-800 dark:bg-slate-900/70 md:flex">
-      <Link
-        href="/dashboard"
-        className="mb-8 flex items-center gap-2.5 px-2 text-lg font-bold text-slate-900 dark:text-white"
-      >
-        <span className="flex h-9 w-9 items-center justify-center rounded-2xl bg-brand-gradient text-white shadow-glow">
-          🐝
-        </span>
-        {appName}
+      <Link href="/dashboard" className="mb-8 flex items-center px-2">
+        <Logo />
       </Link>
 
       <nav className="flex-1 space-y-1">

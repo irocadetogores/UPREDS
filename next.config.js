@@ -1,7 +1,12 @@
 /** @type {import('next').NextConfig} */
 
 function resolveAllowedOrigins() {
-  const origins = ["localhost:3000"];
+  // Dominio real de producción siempre permitido, incluso si la variable de
+  // entorno NEXT_PUBLIC_APP_URL no está bien configurada en el servidor —
+  // esto es lo que hacía que "la mitad de los botones" (Server Actions) no
+  // hicieran nada en producción: Next.js las rechaza si el origen de la
+  // petición no está en esta lista.
+  const origins = ["localhost:3000", "upreds.com", "www.upreds.com"];
   if (process.env.NEXT_PUBLIC_APP_URL) {
     try {
       origins.push(new URL(process.env.NEXT_PUBLIC_APP_URL).host);
@@ -9,7 +14,7 @@ function resolveAllowedOrigins() {
       // ignora URLs mal formadas en tiempo de build
     }
   }
-  return origins;
+  return [...new Set(origins)];
 }
 
 const nextConfig = {

@@ -48,4 +48,12 @@ ENV HOSTNAME="0.0.0.0"
 # directamente desde schema.prisma, sin necesidad de archivos de migración)
 # y arranca el servidor. Se invoca Prisma por su ruta real (no por el atajo
 # .bin) para que encuentre sus archivos internos (wasm, etc.).
-CMD ["sh", "-c", "node ./node_modules/prisma/build/index.js db push --skip-generate --accept-data-loss || echo 'db push omitido'; node server.js"]
+#
+# IMPORTANTE: sin --accept-data-loss a propósito. Con Fly.io parando y
+# arrancando la máquina automáticamente (auto_stop_machines), este comando
+# se ejecuta en CADA arranque, no solo al desplegar. Con --accept-data-loss,
+# cualquier cambio de esquema que requiriera borrar una columna o tabla se
+# aplicaba en silencio. Sin ese flag, Prisma se niega a hacer cambios
+# destructivos y sigue arrancando el servidor igual (con el esquema tal
+# como estaba) en vez de arriesgar los datos de los usuarios.
+CMD ["sh", "-c", "node ./node_modules/prisma/build/index.js db push --skip-generate || echo 'db push omitido (requeriria perdida de datos, revisar migraciones a mano)'; node server.js"]
