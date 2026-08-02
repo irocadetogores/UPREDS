@@ -65,7 +65,7 @@ export function Sidebar() {
       <div className="mt-4 rounded-2xl bg-brand-50 p-4 dark:bg-brand-900/20">
         <p className="text-sm font-semibold text-brand-800 dark:text-brand-200">¿Necesitas ayuda?</p>
         <p className="mt-1 text-xs text-brand-600/80 dark:text-brand-300/70">
-          Consulta la guía para sacar el máximo partido a {appName}.
+          Consulta la guía para sacar el máximo partido a UPREDS.
         </p>
       </div>
     </aside>
