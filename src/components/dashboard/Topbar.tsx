@@ -12,8 +12,8 @@ export function Topbar({ organizationName, plan, userName }: TopbarProps) {
   const initial = (userName?.trim()?.[0] ?? "?").toUpperCase();
 
   return (
-    <header className="sticky top-0 z-30 flex items-center justify-between border-b border-slate-200/80 bg-white/80 px-6 py-3.5 backdrop-blur-xl dark:border-slate-800 dark:bg-slate-900/80">
-      <div className="flex items-center gap-3">
+<header className="sticky top-0 z-30 flex items-center justify-between border-b-2 border-brand-600/15 bg-white/85 px-6 py-3.5 backdrop-blur-xl dark:border-slate-800 dark:bg-slate-900/80">
+    <div className="flex items-center gap-3">
         <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-gradient text-sm font-bold text-white shadow-glow">
           {(organizationName?.[0] ?? "B").toUpperCase()}
         </span>
