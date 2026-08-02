@@ -9,7 +9,7 @@ const inter = Inter({
   display: "swap",
 });
 
-const appName = process.env.NEXT_PUBLIC_APP_NAME || "Buzzloop";
+const appName = process.env.NEXT_PUBLIC_APP_NAME || "UPREDS";
 
 export const metadata: Metadata = {
   title: `${appName} — Gestión de redes sociales, analítica y anuncios`,

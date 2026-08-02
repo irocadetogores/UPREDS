@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-const appName = process.env.NEXT_PUBLIC_APP_NAME || "Buzzloop";
+const appName = process.env.NEXT_PUBLIC_APP_NAME || "UPREDS";
 
 export function Footer() {
   return (
