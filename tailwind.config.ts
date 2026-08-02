@@ -12,24 +12,24 @@ const config: Config = {
         sans: ["var(--font-inter)", "system-ui", "sans-serif"],
       },
       colors: {
-        // Primario: violeta vibrante (energía de una herramienta social/creativa)
+        // Primario: azul marino (el color del wordmark "UPREDS" del logo real)
         brand: {
-          50: "#f5f3ff",
-          100: "#ede9fe",
-          200: "#ddd6fe",
-          300: "#c4b5fd",
-          400: "#a78bfa",
-          500: "#8b5cf6",
-          600: "#7c3aed",
-          700: "#6d28d9",
-          800: "#5b21b6",
-          900: "#4c1d95",
+          50: "#eef1f8",
+          100: "#dde3f1",
+          200: "#b3c0e0",
+          300: "#8a9dce",
+          400: "#4d5f9e",
+          500: "#233570",
+          600: "#0F1E4D",
+          700: "#0c1940",
+          800: "#0a1433",
+          900: "#070e24",
         },
-        // Acento: fucsia/rosa para degradados y toques vivos
+        // Acento: rojo de las barras ascendentes del logo
         accent: {
-          400: "#e879f9",
-          500: "#d946ef",
-          600: "#c026d3",
+          400: "#f87171",
+          500: "#ef4444",
+          600: "#DC2626",
         },
       },
       borderRadius: {
@@ -38,13 +38,13 @@ const config: Config = {
         "3xl": "1.75rem",
       },
       boxShadow: {
-        soft: "0 4px 24px -8px rgba(76, 29, 149, 0.12)",
+        soft: "0 4px 24px -8px rgba(15, 30, 77, 0.12)",
         card: "0 1px 3px rgba(16, 24, 40, 0.06), 0 1px 2px rgba(16, 24, 40, 0.04)",
-        glow: "0 10px 40px -12px rgba(124, 58, 237, 0.45)",
+        glow: "0 10px 40px -12px rgba(220, 38, 38, 0.45)",
       },
       backgroundImage: {
-        "brand-gradient": "linear-gradient(135deg, #7c3aed 0%, #d946ef 100%)",
-        "brand-gradient-soft": "linear-gradient(135deg, #8b5cf6 0%, #e879f9 100%)",
+        "brand-gradient": "linear-gradient(135deg, #0F1E4D 0%, #DC2626 100%)",
+        "brand-gradient-soft": "linear-gradient(135deg, #233570 0%, #ef4444 100%)",
       },
       keyframes: {
         "fade-up": {

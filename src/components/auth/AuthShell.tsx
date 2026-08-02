@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ReactNode } from "react";
+import { Logo } from "@/components/brand/Logo";
 
 const appName = "UPREDS";
 
@@ -25,8 +26,8 @@ export function AuthShell({
         <div className="bg-mesh pointer-events-none absolute inset-0 opacity-60" />
         <div className="pointer-events-none absolute -bottom-24 -right-24 h-96 w-96 rounded-full bg-white/10 blur-3xl" />
 
-        <Link href="/" className="relative flex items-center gap-2.5 text-xl font-bold text-white">
-          {appName}
+        <Link href="/" className="relative flex items-center">
+          <Logo variant="light" />
         </Link>
 
         <div className="relative">
@@ -54,11 +55,8 @@ export function AuthShell({
       <div className="flex w-full items-center justify-center px-6 py-12 lg:w-1/2">
         <div className="w-full max-w-md animate-fade-up">
           <div className="mb-8">
-            <Link
-              href="/"
-              className="mb-8 inline-flex items-center gap-2 text-lg font-bold text-slate-900 dark:text-white lg:hidden"
-            >
-              {appName}
+            <Link href="/" className="mb-8 inline-flex items-center lg:hidden">
+              <Logo />
             </Link>
             <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
               {title}
